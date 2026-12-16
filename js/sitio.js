@@ -1,10 +1,13 @@
 /* PULSOLAB · versión definitiva
    - Scroll suave con Lenis, sincronizado con GSAP ScrollTrigger.
-   - Intro: la P se dibuja trazo por trazo como una señal que se sintoniza, se abre por su diagonal y deja ver el titular.
-   - Proyectos: las capturas reales pasan rápido con la sección fija y se sintoniza el primer canal a pantalla completa;
-     luego cada canal se apila encima del anterior.
-   - Textos que se revelan, frases que se encienden, el pedido que se escribe, cursor propio en escritorio.
-   Con movimiento reducido (o sin GSAP) no corre nada de esto y la página se ve completa y quieta. */
+   - Intro: la P se dibuja trazo por trazo como una señal que se sintoniza y se queda como logo de la portada;
+     después aparece el titular.
+   - Proyectos: las capturas reales pasan rápido con la sección fija (limpias, la frecuencia va en un dial pequeño)
+     y se sintoniza el primer canal; luego cada canal se apila sobre el anterior con un instante de interferencia.
+   - Instagram: foto de fondo, los tres beneficios con la escena fija y "Pruébalo tú" (un pedido de ejemplo).
+   - Luz de "Al aire" en la cabecera, que se apaga al llegar al final de la transmisión.
+   Con movimiento reducido (o sin GSAP) no corre nada de esto y la página se ve completa y quieta;
+   "Pruébalo tú" funciona igual, sin escribir letra por letra. */
 (() => {
   'use strict';
   const raiz = document.documentElement;
@@ -81,7 +84,81 @@
     ultimoY = y;
   }, { passive: true });
 
-  /* ---------- Intro ---------- */
+  /* ---------- Pruébalo tú: un pedido de ejemplo (funciona también sin movimiento) ---------- */
+  function prueba() {
+    const caja = $('.prueba');
+    if (!caja) return;
+    const producto = $('.prueba__producto', caja);
+    const anadir = $('.prueba__anadir', caja);
+    const [menos, mas] = $$('.prueba__cantidad button', caja);
+    const salida = $('.prueba__cantidad output', caja);
+    const chat = $('.prueba__chat', caja);
+    const vacio = $('.prueba__vacio', caja);
+    const mensaje = $('.chat__mensaje', chat);
+    const globo = $('.prueba__globo', chat);
+    const enviar = $('.prueba__enviar', chat);
+    const estado = $('.prueba__estado', chat);
+    const PRECIO = 250000;
+    const pesos = (n) => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    let elegido = false, cantidad = 1, escribiendo = null;
+
+    function texto() {
+      const linea = `• Anillo Doble halo de esmeralda${cantidad > 1 ? ` × ${cantidad}` : ''} · Plata 925 · ${pesos(PRECIO * cantidad)}`;
+      return `Hola Valientte, quiero hacer este pedido:\n\n${linea}\n\n¿Me confirman disponibilidad, entrega y pago?`;
+    }
+    function terminar() {
+      chat.classList.add('listo');
+      enviar.disabled = false;
+      estado.textContent = 'Escrito por la página';
+    }
+    function escribir() {
+      const t = texto();
+      chat.classList.remove('listo', 'enviado');
+      enviar.disabled = true;
+      estado.textContent = 'Escribiendo tu pedido…';
+      if (escribiendo) cancelAnimationFrame(escribiendo);
+      if (quieto) { globo.textContent = t; terminar(); return; }
+      // Lo que ya coincide se queda; solo se reescribe desde donde cambió.
+      const previo = globo.textContent;
+      let desde = 0;
+      while (desde < previo.length && previo[desde] === t[desde]) desde++;
+      const inicio = performance.now(), vel = 22; // ms por letra
+      const paso = (ahora) => {
+        const n = Math.min(t.length, desde + Math.floor((ahora - inicio) / vel));
+        globo.textContent = t.slice(0, n);
+        if (n < t.length) escribiendo = requestAnimationFrame(paso);
+        else { escribiendo = null; terminar(); }
+      };
+      escribiendo = requestAnimationFrame(paso);
+    }
+    function pintar() {
+      producto.setAttribute('aria-pressed', String(elegido));
+      anadir.textContent = elegido ? 'Añadido' : '+ Añadir';
+      salida.textContent = String(cantidad);
+      menos.disabled = !elegido || cantidad <= 1;
+      mas.disabled = !elegido || cantidad >= 9;
+      vacio.hidden = elegido;
+      mensaje.hidden = !elegido;
+      if (elegido) { escribir(); return; }
+      if (escribiendo) cancelAnimationFrame(escribiendo);
+      globo.textContent = '';
+      enviar.disabled = true;
+      chat.classList.remove('listo', 'enviado');
+      estado.textContent = 'Escrito por la página';
+    }
+    producto.addEventListener('click', () => { elegido = !elegido; if (!elegido) cantidad = 1; pintar(); });
+    [menos, mas].forEach((b) => b.addEventListener('click', () => {
+      cantidad = Math.max(1, Math.min(9, cantidad + Number(b.dataset.paso)));
+      pintar();
+    }));
+    enviar.addEventListener('click', () => {
+      chat.classList.add('enviado');
+      estado.textContent = 'Así le llega a Valientte. Aquí no se envía nada.';
+    });
+  }
+  prueba();
+
+  /* ---------- Intro: la P se sintoniza y se queda como logo ---------- */
   function intro() {
     const capa = $('.intro');
     return new Promise((listo) => {
@@ -89,6 +166,7 @@
       capa.style.animation = 'none';
       const lineas = $$('.portada__titulo .linea > span');
       const resto = ['.portada__pie', '.portada__firma', '.nav'];
+      const logo = $('.portada__logo');
       const svg = $('.intro__p', capa);
       const trazos = $$('.intro__trazo', capa);
       const pulso = $('.intro__pulso', capa);
@@ -97,9 +175,16 @@
       const [hojaA, hojaB] = $$('.intro__hoja', capa);
       const D = Math.hypot(innerWidth, innerHeight) * 0.75;
       const senal = { v: 48 };
+      // Dónde queda el logo en la portada (la P viaja hasta ahí).
+      let d = { x: 0, y: 0, s: 1 };
+      const medir = () => {
+        const a = svg.getBoundingClientRect(), b = logo.getBoundingClientRect();
+        d = { x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2), s: b.width / a.width };
+      };
 
       gsap.set(lineas, { yPercent: 108 });
       gsap.set(resto, { autoAlpha: 0, y: 18 });
+      gsap.set(logo, { autoAlpha: 0 });
       lenis?.stop();
 
       const tl = gsap.timeline({
@@ -107,40 +192,61 @@
         onComplete() { capa.remove(); lenis?.start(); gsap.set(resto, { clearProps: 'transform,opacity,visibility' }); listo(); },
       });
       // 1. Los tres trazos se dibujan mientras la señal se estabiliza.
-      tl.to(trazos, { strokeDashoffset: 0, duration: 0.62, stagger: 0.17, ease: 'power2.inOut' }, 0)
+      tl.to(trazos, { strokeDashoffset: 0, duration: 0.6, stagger: 0.16, ease: 'power2.inOut' }, 0)
         .to(senal, {
-          v: 0, duration: 1.1, ease: 'power2.out',
+          v: 0, duration: 1.05, ease: 'power2.out',
           onUpdate() {
             desplazar.setAttribute('scale', senal.v.toFixed(1));
             if (senal.v > 1) ruido.setAttribute('seed', String((Math.random() * 60) | 0));
           },
         }, 0)
-        .fromTo(svg, { scaleX: 1.06 }, { scaleX: 1, duration: 1.1, ease: 'elastic.out(1, .5)' }, 0)
+        .fromTo(svg, { scaleX: 1.06 }, { scaleX: 1, duration: 1.05, ease: 'elastic.out(1, .5)' }, 0)
         // 2. El pulso rojo recorre la P: sintonizada.
-        .fromTo(pulso, { opacity: 1, strokeDashoffset: 0.16 }, { strokeDashoffset: -1.15, duration: 0.5, ease: 'power2.in' }, 0.95)
+        .fromTo(pulso, { opacity: 1, strokeDashoffset: 0.16 }, { strokeDashoffset: -1.15, duration: 0.5, ease: 'power2.in' }, 0.9)
         .set(pulso, { opacity: 0 })
-        // 3. Se abre por su diagonal y deja ver el titular.
-        .addLabel('abre', 1.35)
-        .to(svg, { scale: 2.4, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 'abre')
+        // 3. La pantalla se abre por su diagonal y la P se queda en la portada como logo.
+        .addLabel('abre', 1.3)
+        .call(medir, null, 'abre')
+        .to(svg, { x: () => d.x, y: () => d.y, scale: () => d.s, duration: 0.95, ease: 'power4.inOut' }, 'abre')
         .to(hojaA, { x: -0.8 * D, y: -0.6 * D, duration: 0.95, ease: 'power4.inOut' }, 'abre')
         .to(hojaB, { x: 0.8 * D, y: 0.6 * D, duration: 0.95, ease: 'power4.inOut' }, 'abre')
-        .to(lineas, { yPercent: 0, duration: 1, stagger: 0.07, ease: 'power4.out' }, 'abre+=.3')
-        .to(resto, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.07 }, 'abre+=.75');
+        .set(logo, { autoAlpha: 1 }, 'abre+=.95')
+        .set(svg, { autoAlpha: 0 }, 'abre+=.95')
+        // 4. Después del logo, el titular.
+        .to(lineas, { yPercent: 0, duration: 0.95, stagger: 0.07, ease: 'power4.out' }, 'abre+=.55')
+        .to(resto, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.07 }, 'abre+=.9');
       // En celular dura menos de 2 segundos.
-      if (movil) tl.timeScale(1.6);
+      if (movil) tl.timeScale(1.65);
     });
+  }
+
+  /* ---------- Interferencia al cambiar de canal ---------- */
+  function sintonizar(panel) {
+    if (!panel) return;
+    panel.classList.remove('sintoniza');
+    void panel.offsetWidth;
+    panel.classList.add('sintoniza');
+    clearTimeout(panel._sint);
+    panel._sint = setTimeout(() => panel.classList.remove('sintoniza'), 480);
   }
 
   /* ---------- Proyectos: barrido + canales apilados ---------- */
   function proyectos() {
     const barrido = $('.barrido');
     const fotos = $$('.barrido__foto');
-    const frec = $('.barrido__frec');
+    const dial = $('.barrido__dial');
+    const dialF = $('b', dial), dialN = $('span', dial);
     const primero = $('.proyecto--primero');
     const lista = $$('.proyectos__lista .proyecto');
+    const canales = [primero, ...lista];
     const selector = $('.selector');
     const enlaces = $$('a', selector);
-    const marcar = (i) => enlaces.forEach((a, j) => a.setAttribute('aria-current', String(i === j)));
+    let actual = 0;
+    const marcar = (i) => {
+      enlaces.forEach((a, j) => a.setAttribute('aria-current', String(i === j)));
+      if (i !== actual) { actual = i; sintonizar(canales[i]); }
+    };
+    canales.forEach((c) => $('.proyecto__foto', c).insertAdjacentHTML('beforeend', '<span class="estatica" aria-hidden="true"></span>'));
 
     // Posiciones fijas (no al azar) para que siempre se vea igual: x vw, y vh, giro.
     const pos = movil
@@ -149,7 +255,6 @@
     const largo = movil ? 1.8 : 2.6; // Pantallas de scroll para el barrido.
     const PRINCIPAL = 4.5; // Duración interna del barrido en la línea de tiempo.
     const COLA = PRINCIPAL / largo; // La última pantalla: el canal siguiente sube encima.
-
     const inicioFoto = (i) => 0.25 + i * 0.32;
     const ABRE = inicioFoto(fotos.length - 1) + 0.3;
     const FIN = ABRE + 0.85;
@@ -171,7 +276,6 @@
     // El título se aleja mientras pasan las capturas.
     tl.to('.barrido__cabeza', { scale: 0.9, autoAlpha: 0.18, duration: 1.2, ease: 'power1.in' }, 0.2);
 
-    // Las capturas caen una encima de otra, muy rápido.
     // Posición de cada captura en píxeles (se recalcula si cambia el tamaño de la pantalla).
     const ubicar = () => fotos.forEach((f, i) => {
       const [x, y, r] = pos[i] || [0, 0, 0];
@@ -179,6 +283,7 @@
     });
     ubicar();
     ScrollTrigger.addEventListener('refreshInit', ubicar);
+    // Las capturas se forman de la nada, una encima de otra, muy rápido.
     fotos.forEach((f, i) => {
       tl.fromTo(f,
         { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.12 },
@@ -186,34 +291,45 @@
         inicioFoto(i));
     });
 
-    // La frecuencia gigante va bajando con cada captura hasta 100.6.
+    // El dial de la esquina marca la frecuencia y el nombre de cada captura (nunca encima de ellas).
     let fActual = '';
     tl.eventCallback('onUpdate', () => {
       const t = tl.time();
       let idx = -1;
       fotos.forEach((f, i) => { if (t >= inicioFoto(i)) idx = i; });
-      const ver = idx >= 0 && t < FIN;
-      frec.style.visibility = ver ? 'visible' : 'hidden';
+      dial.style.visibility = idx >= 0 && t < ABRE ? 'visible' : 'hidden';
       fotos.forEach((f, i) => { f.style.visibility = i <= idx && t < FIN ? 'visible' : 'hidden'; });
-      if (idx >= 0 && fotos[idx].dataset.f !== fActual) { fActual = fotos[idx].dataset.f; frec.textContent = fActual; }
+      if (idx >= 0 && fotos[idx].dataset.f !== fActual) {
+        fActual = fotos[idx].dataset.f;
+        dialF.textContent = fActual;
+        dialN.textContent = fotos[idx].dataset.n;
+      }
     });
 
-    // El primer canal crece desde la última captura hasta llenar la pantalla.
+    // El primer canal crece desde la última captura hasta llenar la pantalla;
+    // luego la captura se corre a su lugar y aparece su ficha.
     const recorte = () => {
       const w = fotos[0].offsetWidth, h = fotos[0].offsetHeight;
       const W = barrido.clientWidth, H = barrido.clientHeight;
       return `inset(${(H - h) / 2}px ${(W - w) / 2}px ${(H - h) / 2}px ${(W - w) / 2}px)`;
     };
-    const fotoPrimero = $('.proyecto__foto img', primero);
+    const fotoPrimero = $('.proyecto__foto', primero);
+    const imgPrimero = $('img', fotoPrimero);
     const fichaPrimero = $('.proyecto__ficha', primero);
-    const frecPrimero = $('.proyecto__frec', primero);
     tl.to('.barrido__cabeza', { autoAlpha: 0, duration: 0.3 }, ABRE)
       .set(primero, { visibility: 'visible' }, ABRE)
-      .fromTo(primero, { clipPath: recorte }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.8, ease: 'power3.inOut', immediateRender: false }, ABRE)
-      .fromTo(fotoPrimero, { scale: 1.3 }, { scale: 1, duration: 0.8, ease: 'power3.inOut', immediateRender: false }, ABRE)
-      .set(frecPrimero, { autoAlpha: 0 }, 0)
-      .set(frecPrimero, { autoAlpha: 1 }, FIN)
-      .fromTo(fichaPrimero, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out', immediateRender: false }, FIN - 0.2)
+      .fromTo(primero, { clipPath: recorte }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.7, ease: 'power3.inOut', immediateRender: false }, ABRE)
+      .fromTo(imgPrimero, { scale: 1.3 }, { scale: 1, duration: 0.8, ease: 'power3.inOut', immediateRender: false }, ABRE);
+    if (movil) {
+      // En celular la captura llena la pantalla y luego deja sitio a la ficha, que sube desde abajo.
+      gsap.set(fotoPrimero, { marginBottom: () => -(fichaPrimero.offsetHeight + 52) });
+      tl.fromTo(fotoPrimero, { marginBottom: () => -(fichaPrimero.offsetHeight + 52) }, { marginBottom: 0, duration: 0.5, ease: 'power3.inOut', immediateRender: false }, ABRE + 0.5);
+    } else {
+      // En escritorio la captura llena la pantalla y luego se corre a la derecha.
+      gsap.set(fotoPrimero, { left: 0 });
+      tl.fromTo(fotoPrimero, { left: 0 }, { left: () => Math.min(560, Math.max(360, primero.offsetWidth * 0.33)) + 'px', duration: 0.55, ease: 'power3.inOut', immediateRender: false }, ABRE + 0.55);
+    }
+    tl.fromTo(fichaPrimero, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out', immediateRender: false }, FIN - 0.15)
       .to({}, { duration: PRINCIPAL - FIN }, FIN);
     gsap.set(fichaPrimero, { autoAlpha: 0 });
 
@@ -229,18 +345,14 @@
           scrollTrigger: { trigger: p, start: 'top top', end: () => '+=' + p.offsetHeight, scrub: true },
         });
       }
-      // La foto entra con un leve acercamiento y la frecuencia sube.
-      gsap.fromTo($('.proyecto__foto img', p), { scale: 1.18 }, {
+      // La captura entra con un leve acercamiento; la ficha sube.
+      gsap.fromTo($('.proyecto__foto img', p), { scale: 1.16 }, {
         scale: 1, ease: 'none',
         scrollTrigger: { trigger: p, start: 'top bottom', end: 'top top', scrub: true },
       });
-      gsap.fromTo($('.proyecto__frec', p), { yPercent: 40, autoAlpha: 0 }, {
-        yPercent: 0, autoAlpha: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: p, start: 'top 70%', end: 'top 10%', scrub: true },
-      });
       gsap.fromTo($('.proyecto__ficha', p), { y: 60, autoAlpha: 0 }, {
         y: 0, autoAlpha: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: p, start: 'top 45%', end: 'top 5%', scrub: true },
+        scrollTrigger: { trigger: p, start: 'top 55%', end: 'top 10%', scrub: true },
       });
       ScrollTrigger.create({ trigger: p, start: 'top 50%', onEnter: () => marcar(i + 1), onLeaveBack: () => marcar(i) });
     });
@@ -254,56 +366,99 @@
     });
   }
 
-  /* ---------- Textos que se revelan y frases que se encienden ---------- */
+  /* ---------- Beneficios: la escena se queda fija y pasan los tres pasos ---------- */
+  function beneficios() {
+    const caja = $('.beneficios');
+    const escena = $('.beneficios__escena', caja);
+    const pasos = $$('.beneficio', caja);
+    const cuadros = $$('.beneficios__visual .cuadro', caja);
+    const chat = $('.cuadro--chat', caja);
+    const globo = $('.chat__globo', chat);
+    const texto = globo.dataset.texto;
+    globo.textContent = '';
+    escena.insertAdjacentHTML('beforeend', '<span class="beneficios__barra" aria-hidden="true"><i></i></span>');
+    const barra = $('.beneficios__barra i', escena);
+
+    gsap.set([...pasos.slice(1), ...cuadros.slice(1)], { autoAlpha: 0 });
+    const escrito = { p: 0 };
+    const tl = gsap.timeline({
+      defaults: { ease: 'power3.inOut' },
+      scrollTrigger: {
+        trigger: escena, start: 'top top', end: () => '+=' + innerHeight * (movil ? 2.4 : 3),
+        pin: true, scrub: movil ? 0.3 : 0.5, anticipatePin: 1,
+      },
+    });
+    tl.to(barra, { scaleX: 1, ease: 'none', duration: 3 }, 0);
+    // Paso 1 → 2: la vitrina da paso al chat y el pedido llega escrito.
+    tl.to(pasos[0], { autoAlpha: 0, yPercent: -18, duration: 0.35 }, 0.8)
+      .fromTo(pasos[1], { autoAlpha: 0, yPercent: 18 }, { autoAlpha: 1, yPercent: 0, duration: 0.35, immediateRender: false }, 0.95)
+      .to(cuadros[0], { autoAlpha: 0, scale: 0.92, rotation: -3, duration: 0.35 }, 0.8)
+      .fromTo(cuadros[1], { autoAlpha: 0, y: 80, rotation: 3 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.4, immediateRender: false }, 0.9)
+      .to(escrito, {
+        p: 1, duration: 0.6, ease: 'none',
+        onUpdate() {
+          globo.textContent = texto.slice(0, Math.round(texto.length * escrito.p));
+          chat.classList.toggle('listo', escrito.p >= 1);
+          chat.classList.toggle('enviado', escrito.p >= 1);
+        },
+      }, 1.25)
+      // Paso 2 → 3: el enlace serio.
+      .to(pasos[1], { autoAlpha: 0, yPercent: -18, duration: 0.35 }, 2.05)
+      .fromTo(pasos[2], { autoAlpha: 0, yPercent: 18 }, { autoAlpha: 1, yPercent: 0, duration: 0.35, immediateRender: false }, 2.2)
+      .to(cuadros[1], { autoAlpha: 0, scale: 0.92, rotation: -3, duration: 0.35 }, 2.05)
+      .fromTo(cuadros[2], { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 0.4, immediateRender: false }, 2.15)
+      .to({}, { duration: 0.45 }, 2.55);
+  }
+
+  /* ---------- Textos que se revelan, líneas entre secciones y paralaje ---------- */
   function revelados() {
     ScrollTrigger.batch('.revelar, .aparece, .retrato, .semana__bajada, .escribeme__bajada', {
       start: 'top 85%',
       once: true,
       onEnter: (els) => els.forEach((el, i) => setTimeout(() => el.classList.add('visto'), i * 90)),
     });
-    ScrollTrigger.create({ trigger: '.tachado', start: 'top 80%', once: true, onEnter: () => $('.tachado').classList.add('on') });
-    ScrollTrigger.create({ trigger: '.pie', start: 'top 70%', once: true, onEnter: () => $('.pie').classList.add('visto') });
+    ScrollTrigger.batch('.semana, .quien, .prueba', {
+      start: 'top 90%', once: true,
+      onEnter: (els) => els.forEach((el) => el.classList.add('linea-vista')),
+    });
+    ScrollTrigger.create({ trigger: '.tachado', start: 'top 85%', once: true, onEnter: () => $('.tachado').classList.add('on') });
 
-    // Cada palabra se enciende con el scroll.
-    $$('.enciende').forEach((p) => {
-      p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="pal">${w}</span>`).join(' ');
-      gsap.fromTo($$('.pal', p), { opacity: 0.42 }, {
-        opacity: 1, stagger: 0.1, ease: 'none',
-        scrollTrigger: { trigger: p, start: 'top 82%', end: 'bottom 48%', scrub: true },
-      });
+    // Fin de la transmisión: la P se apaga y la luz de la cabecera queda fuera del aire.
+    ScrollTrigger.create({ trigger: '.pie', start: 'top 70%', once: true, onEnter: () => $('.pie').classList.add('visto') });
+    ScrollTrigger.create({
+      trigger: '.pie__escena', start: 'top 60%',
+      onEnter: () => raiz.classList.add('fuera-del-aire'),
+      onLeaveBack: () => raiz.classList.remove('fuera-del-aire'),
     });
 
-    // Pasos: la línea se llena y el paso se enciende al pasar.
+    // La foto de Instagram se abre al entrar y se mueve despacio.
+    const fondo = $('.cierra__fondo');
+    gsap.fromTo(fondo, { clipPath: 'inset(10% 7% 0% 7%)' }, {
+      clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+      scrollTrigger: { trigger: '.cierra__portada', start: 'top bottom', end: 'top top', scrub: true },
+    });
+    gsap.fromTo($('img', fondo), { yPercent: -6, scale: 1.18 }, {
+      yPercent: 6, scale: 1.05, ease: 'none',
+      scrollTrigger: { trigger: '.cierra__portada', start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+    // Retrato con un leve paralaje.
+    gsap.fromTo('.retrato__marco img', { yPercent: -5 }, {
+      yPercent: 5, ease: 'none',
+      scrollTrigger: { trigger: '.retrato', start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+    // La portada se aleja un poco al bajar.
+    gsap.to('.portada__titulo', {
+      yPercent: -10, autoAlpha: 0.35, ease: 'none',
+      scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true },
+    });
+
+    // Pasos de la semana: la línea se llena y el paso se enciende al pasar.
     $$('.paso').forEach((paso) => {
       ScrollTrigger.create({
         trigger: paso, start: 'top 68%',
         onEnter: () => paso.classList.add('activo'),
         onLeaveBack: () => paso.classList.remove('activo'),
       });
-    });
-  }
-
-  /* ---------- El pedido se escribe solo ---------- */
-  function pedido() {
-    const chat = $('.chat');
-    const globo = $('.chat__globo', chat);
-    const estado = $('.chat__cabeza i', chat);
-    const texto = globo.dataset.texto;
-    globo.textContent = '';
-    ScrollTrigger.create({
-      trigger: chat, start: 'top 75%', once: true,
-      onEnter() {
-        const t = { p: 0 };
-        gsap.to(t, {
-          p: 1, duration: movil ? 2 : 2.6, ease: 'none', delay: 0.3,
-          onUpdate() { globo.textContent = texto.slice(0, Math.round(texto.length * t.p)); },
-          onComplete() {
-            chat.classList.add('listo');
-            estado.textContent = 'en línea';
-            setTimeout(() => chat.classList.add('enviado'), 700);
-          },
-        });
-      },
     });
   }
 
@@ -327,8 +482,8 @@
   /* ---------- Arranque ---------- */
   if (!anima) { $('.intro')?.remove(); return; }
   proyectos();
+  beneficios();
   revelados();
-  pedido();
   cursor();
   intro().then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
