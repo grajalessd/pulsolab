@@ -264,6 +264,16 @@
       <!-- Los tres beneficios: la escena se queda fija y pasan uno por uno. -->
       <div class="beneficios">
         <div class="beneficios__escena">
+          <!-- Fondos de los pasos (licencia Unsplash, uso libre sin atribución obligatoria):
+               01 · V H: https://unsplash.com/photos/person-scrolling-through-online-shopping-on-phone-Iywgu-a_eCs
+               02 · Rifki Kurniawan: https://unsplash.com/photos/woman-checking-package-with-phone-near-laptop-and-boxes-k63Or81F8-M
+               03 · Kareem Abo El Magd: https://unsplash.com/photos/a-small-shop-illuminated-at-night-Jc1yL7bs-jg
+               Tono, recorte y WebP hechos en el proyecto: img/fondo-paso*-pc.webp (1600×1000), -pc-960 y -movil (800×1200). -->
+          <div class="fondo fondo--pasos" aria-hidden="true">
+            <picture class="fondo__foto fondo__foto--1"><source media="(max-width: 899px)" srcset="img/fondo-paso1-movil.webp" width="800" height="1200"><img src="img/fondo-paso1-pc.webp" srcset="img/fondo-paso1-pc-960.webp 960w, img/fondo-paso1-pc.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+            <picture class="fondo__foto fondo__foto--2"><source media="(max-width: 899px)" srcset="img/fondo-paso2-movil.webp" width="800" height="1200"><img src="img/fondo-paso2-pc.webp" srcset="img/fondo-paso2-pc-960.webp 960w, img/fondo-paso2-pc.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+            <picture class="fondo__foto fondo__foto--3"><source media="(max-width: 899px)" srcset="img/fondo-paso3-movil.webp" width="800" height="1200"><img src="img/fondo-paso3-pc.webp" srcset="img/fondo-paso3-pc-960.webp 960w, img/fondo-paso3-pc.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture>
+          </div>
           <ol class="beneficios__lista">
             <li class="beneficio"><span class="beneficio__n" aria-hidden="true">01</span><p class="beneficio__texto">Tu cliente ve precios y fotos sin tener que preguntar.</p></li>
             <li class="beneficio"><span class="beneficio__n" aria-hidden="true">02</span><p class="beneficio__texto">Arma su pedido o su cita, y te llega escrito a WhatsApp.</p></li>
@@ -305,6 +315,10 @@
 
       <!-- Pruébalo tú: un pedido de ejemplo que se arma en la página. No envía nada. -->
       <div class="prueba" id="pruebalo">
+        <!-- Fondo: Haberdoedas en Unsplash (licencia Unsplash, uso libre sin atribución obligatoria), desenfocado a propósito.
+             https://unsplash.com/photos/a-storefront-at-night-with-warm-interior-lighting-53ckHbqwyds
+             Tono, desenfoque y WebP hechos en el proyecto: img/fondo-prueba-pc.webp (1600×1000), -pc-960 y -movil (800×1200). -->
+        <div class="fondo fondo--prueba" aria-hidden="true"><picture class="fondo__foto"><source media="(max-width: 899px)" srcset="img/fondo-prueba-movil.webp" width="800" height="1200"><img src="img/fondo-prueba-pc.webp" srcset="img/fondo-prueba-pc-960.webp 960w, img/fondo-prueba-pc.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
         <header class="prueba__cabeza">
           <h3 class="prueba__titulo revelar"><span class="linea"><span>Pruébalo tú.</span></span></h3>
           <p class="prueba__bajada aparece">Toca el anillo, elige cuántos y mira cómo se escribe el pedido. Aquí no se envía nada.</p>
@@ -339,6 +353,10 @@
     </section>
     <!-- UNA SEMANA: tipografía y una línea que avanza con el scroll. -->
     <section class="semana" id="semana" aria-labelledby="semana-titulo">
+      <!-- Fondo: Compagnons en Unsplash (licencia Unsplash, uso libre sin atribución obligatoria).
+           https://unsplash.com/photos/website-wireframe-sketch-on-paper-4UGmm3WRUoQ
+           Tono, recorte y WebP hechos en el proyecto: img/fondo-proceso-pc.webp (1600×1000), -pc-960 y -movil (800×1200). -->
+      <div class="fondo fondo--proceso" aria-hidden="true"><picture class="fondo__foto"><source media="(max-width: 899px)" srcset="img/fondo-proceso-movil.webp" width="800" height="1200"><img src="img/fondo-proceso-pc.webp" srcset="img/fondo-proceso-pc-960.webp 960w, img/fondo-proceso-pc.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
       <h2 class="titulo-seccion revelar" id="semana-titulo">
         <span class="linea"><span>Lo ves antes</span></span>
         <span class="linea linea--corrida"><span>de que exista.</span></span>
@@ -385,9 +403,13 @@
         <figcaption class="retrato__pie"><span class="pulso" aria-hidden="true"></span>Jerónimo Grajales, fundador de PULSOLAB</figcaption>
       </figure>
 
+      <blockquote class="quien__cita revelar">
+        <p><span class="linea"><span>«Antes de pensar</span></span> <span class="linea"><span>en colores, pienso</span></span> <span class="linea"><span>en cómo vendes.»</span></span></p>
+      </blockquote>
+
       <div class="quien__texto">
         <p class="aparece"><strong>Soy Jerónimo Grajales.</strong> Vengo de crear contenido para TikTok: sé qué hace que alguien deje de deslizar y se quede mirando.</p>
-        <p class="aparece"><strong>Estudio Administración de Empresas</strong> en la Universidad de Manizales, así que antes de pensar en colores pienso en cómo vendes.</p>
+        <p class="aparece"><strong>Estudio Administración de Empresas</strong> en la Universidad de Manizales.</p>
         <p class="aparece"><strong>PULSOLAB nace de algo que veía todos los días:</strong> negocios buenos que pierden ventas mientras el cliente espera una respuesta por interno.</p>
         <p class="aparece"><strong>Uso inteligencia artificial para trabajar rápido.</strong> Los detalles los reviso yo, uno por uno.</p>
         <a class="enlace aparece" href="https://www.instagram.com/grajalessd/" target="_blank" rel="noopener">Sígueme en Instagram · @grajalessd</a>
@@ -398,6 +420,10 @@
     <section class="escribeme" id="escribeme" aria-labelledby="escribeme-titulo">
       <div class="cinta" aria-hidden="true"><div class="cinta__pista"><div class="cinta__grupo"><span>Tu negocio, en otra frecuencia.</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Tu negocio, en otra frecuencia.</span><svg viewBox="14 10 176 144"><use href="#p"/></svg></div><div class="cinta__grupo"><span>Tu negocio, en otra frecuencia.</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Tu negocio, en otra frecuencia.</span><svg viewBox="14 10 176 144"><use href="#p"/></svg></div></div></div>
       <header class="escribeme__cabeza">
+        <!-- Fondo: Gabriel Cox en Unsplash (licencia Unsplash, uso libre sin atribución obligatoria).
+             https://unsplash.com/photos/an-open-notebook-with-a-pen-on-a-wooden-desk-6e7F96dBlAA
+             Tono, recorte y WebP hechos en el proyecto: img/fondo-contacto-pc.webp (1600×1000), -pc-960 y -movil (800×1200). -->
+        <div class="fondo fondo--contacto" aria-hidden="true"><picture class="fondo__foto"><source media="(max-width: 899px)" srcset="img/fondo-contacto-movil.webp" width="800" height="1200"><img src="img/fondo-contacto-pc.webp" srcset="img/fondo-contacto-pc-960.webp 960w, img/fondo-contacto-pc.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
         <h2 class="titulo-seccion revelar" id="escribeme-titulo">
           <span class="linea"><span>Cuéntame</span></span>
           <span class="linea linea--corrida"><span>qué vendes.</span></span>

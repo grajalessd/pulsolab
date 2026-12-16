@@ -389,6 +389,13 @@
       },
     });
     tl.to(barra, { scaleX: 1, ease: 'none', duration: 3 }, 0);
+    // La foto de fondo cambia con el paso (fundido suave) y se acerca despacio.
+    const fondos = $$('.fondo--pasos .fondo__foto', escena);
+    tl.fromTo($$('.fondo--pasos img', escena), { scale: 1.12 }, { scale: 1, ease: 'none', duration: 3 }, 0)
+      .to(fondos[0], { opacity: 0, duration: 0.45, ease: 'power1.inOut' }, 0.8)
+      .to(fondos[1], { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 0.8)
+      .to(fondos[1], { opacity: 0, duration: 0.45, ease: 'power1.inOut' }, 2.05)
+      .to(fondos[2], { opacity: 1, duration: 0.45, ease: 'power1.inOut' }, 2.05);
     // Paso 1 → 2: la vitrina da paso al chat y el pedido llega escrito.
     tl.to(pasos[0], { autoAlpha: 0, yPercent: -18, duration: 0.35 }, 0.8)
       .fromTo(pasos[1], { autoAlpha: 0, yPercent: 18 }, { autoAlpha: 1, yPercent: 0, duration: 0.35, immediateRender: false }, 0.95)
@@ -440,6 +447,13 @@
     gsap.fromTo($('img', fondo), { yPercent: -6, scale: 1.18 }, {
       yPercent: 6, scale: 1.05, ease: 'none',
       scrollTrigger: { trigger: '.cierra__portada', start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+    // Fondos de Pruébalo tú, proceso y contacto: zoom lento mientras se recorre la sección.
+    $$('.fondo--prueba, .fondo--proceso, .fondo--contacto').forEach((fondo) => {
+      gsap.fromTo($('img', fondo), { scale: 1.14 }, {
+        scale: 1, ease: 'none',
+        scrollTrigger: { trigger: fondo.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+      });
     });
     // Retrato con un leve paralaje.
     gsap.fromTo('.retrato__marco img', { yPercent: -5 }, {
