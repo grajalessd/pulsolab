@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://grajalessd.github.io/pulsolab-v3/sitemap.xml
+Sitemap: https://grajalessd.github.io/pulsolab/sitemap.xml
