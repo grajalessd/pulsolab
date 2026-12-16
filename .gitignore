@@ -1,0 +1,16 @@
+# Notas internas y herramientas
+CLAUDE.md
+.claude/
+.impeccable/
+.DS_Store
+.env
+
+# Originales que la página no usa (la de "sobre mí" muestra la placa de la moto)
+img/*.jpg
+img/*.png
+
+# Documentos de planeación (internos)
+0*-*.md
+
+# La imagen para compartir sí se publica
+!img/og.png

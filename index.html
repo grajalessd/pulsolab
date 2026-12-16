@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PULSOLAB · Tu negocio, en otra frecuencia</title>
+  <meta name="description" content="Páginas web para negocios que venden por Instagram y WhatsApp. Las diseña y construye Jerónimo Grajales, fundador de PULSOLAB, en Manizales.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="canonical" href="https://grajalessd.github.io/pulsolab-v3/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="PULSOLAB">
+  <meta property="og:title" content="PULSOLAB · Del link en la bio a un pedido en tu WhatsApp">
+  <meta property="og:description" content="Páginas web para negocios que venden por Instagram y WhatsApp.">
+  <meta property="og:url" content="https://grajalessd.github.io/pulsolab-v3/">
+  <meta property="og:image" content="https://grajalessd.github.io/pulsolab-v3/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La P de PULSOLAB y el titular: Del link en la bio a un pedido en tu WhatsApp.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"PULSOLAB","slogan":"Tu negocio, en otra frecuencia.","description":"Páginas web para negocios que venden por Instagram y WhatsApp.","url":"https://grajalessd.github.io/pulsolab-v3/","image":"https://grajalessd.github.io/pulsolab-v3/img/og.png","founder":{"@type":"Person","name":"Jerónimo Grajales"},"address":{"@type":"PostalAddress","addressLocality":"Manizales","addressCountry":"CO"},"areaServed":"CO","sameAs":["https://www.instagram.com/grajalessd/"]}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0B'/%3E%3Cg transform='translate(6 9) scale(.3)' fill='none' stroke='%23F3EBDD' stroke-width='16'%3E%3Cpath d='M70 20H140A40 40 0 0 1 140 100H110L72 150'/%3E%3Cpath d='M112 40H140A20 20 0 0 1 140 80H100L47 150'/%3E%3Cpath d='M26 40H105L22 150'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/sitio.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('quieto');
+  </script>
+</head>
+<body>
+  <!-- La P: una sola definición para toda la página. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <mask id="p-corte" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="170">
+        <rect width="200" height="170" fill="#fff"/>
+        <polygon points="0,10 77.5,10 62.5,30 0,30" fill="#000"/>
+        <polygon points="0,30 32.5,30 17.5,50 0,50" fill="#000"/>
+        <polygon points="119.25,31 129.25,31 101.2,68.4 94.8,63.6" fill="#000"/>
+        <rect y="150" width="200" height="20" fill="#000"/>
+      </mask>
+      <symbol id="p" viewBox="14 10 176 144">
+        <g mask="url(#p-corte)" fill="none" stroke="currentColor" stroke-width="12">
+          <path id="p-a" d="M60 20H140A40 40 0 0 1 140 100H110L65 160"/>
+          <path id="p-b" d="M100 40H140A20 20 0 0 1 140 80H100L40 160"/>
+          <path id="p-c" d="M15 40H105L15 160"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav">
+    <a class="marca" href="#inicio" aria-label="PULSOLAB, inicio">
+      <svg class="marca__p" aria-hidden="true"><use href="#p"/></svg>
+      <span class="marca__nombre">PULSOLAB</span>
+    </a>
+    <nav class="nav__enlaces" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#semana">Cómo trabajo</a>
+      <a href="#quien">Quién</a>
+    </nav>
+    <a class="boton boton--claro nav__accion" href="#escribeme"><span class="pulso" aria-hidden="true"></span>Escríbeme</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="visualmente-oculto">Abrir menú</span>
+      <span class="nav__rayas" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Menú">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#semana">Cómo trabajo</a>
+      <a href="#quien">Quién</a>
+      <a href="#escribeme">Escríbeme</a>
+    </nav>
+    <p class="menu__pie">Tu negocio, en otra frecuencia.</p>
+  </div>
+
+  <main id="contenido">
+    <!-- PORTADA: el titular y, al lado, un pedido real recorriendo el camino de Instagram a WhatsApp. -->
+    <section class="portada" id="inicio">
+      <div class="portada__texto">
+        <h1 class="portada__titulo">
+          <span class="linea"><span>Del link en la bio</span></span>
+          <span class="linea"><span>a un pedido en</span></span>
+          <span class="linea"><span>tu WhatsApp.</span></span>
+        </h1>
+        <p class="portada__bajada">Páginas web para negocios que venden por Instagram y WhatsApp.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--claro" data-whatsapp href="https://wa.me/grajalessd?text=Hola%20Jer%C3%B3nimo%2C%20vi%20la%20web%20de%20PULSOLAB%20y%20quiero%20contarte%20de%20mi%20negocio." target="_blank" rel="noopener"><span class="pulso" aria-hidden="true"></span>Escríbeme por WhatsApp</a>
+          <a class="enlace" href="#proyectos">Ver proyectos</a>
+        </div>
+      </div>
+
+      <figure class="recorrido" data-paso="0">
+        <figcaption class="visualmente-oculto">Ejemplo real con Valientte Joyería: el cliente toca el enlace de la bio de Instagram, elige un anillo en la página y el pedido le llega escrito a WhatsApp.</figcaption>
+
+        <div class="telefono" aria-hidden="true">
+          <div class="telefono__pantalla">
+            <!-- 1 · Bio de Instagram -->
+            <div class="vista vista--ig activa">
+              <div class="ig__cabeza"><b>joyeria.valientte</b></div>
+              <div class="ig__perfil">
+                <span class="ig__avatar">V</span>
+                <div class="ig__datos">
+                  <b>Valientte Joyería</b>
+                  <span class="ig__categoria">Joyería</span>
+                  <span class="ig__enlace">valientte.com<span class="dedo dedo--ig"></span></span>
+                </div>
+              </div>
+              <div class="ig__botones"><span>Seguir</span><span>Mensaje</span></div>
+              <div class="ig__rejilla"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <!-- 2 · La página: vitrina real de Valientte -->
+            <div class="vista vista--web">
+              <img src="img/p/valientte-movil-2-400.webp" alt="" width="400" height="866" decoding="async">
+              <span class="dedo dedo--web"></span>
+              <span class="web__aviso">Añadido a tu bolsa</span>
+            </div>
+            <!-- 3 · WhatsApp: el pedido llega escrito -->
+            <div class="vista vista--wa">
+              <div class="wa__cabeza"><span class="wa__avatar">V</span><span><b>Valientte Joyería</b><i>en línea</i></span></div>
+              <div class="wa__cuerpo">
+                <div class="wa__mensaje">
+                  <div class="wa__tarjeta"><span class="wa__foto"></span><span><b>Anillo Doble halo de esmeralda</b><i>valientte.com</i></span></div>
+                  <p class="wa__globo" data-texto="Hola Valientte, quiero hacer este pedido:&#10;&#10;• Anillo Doble halo de esmeralda · Plata 925 · $250.000&#10;&#10;¿Me confirman disponibilidad, entrega y pago?"></p>
+                </div>
+              </div>
+              <div class="wa__pie"><span>Mensaje escrito por la página</span><span class="wa__enviar">Enviar</span></div>
+            </div>
+          </div>
+        </div>
+
+        <ol class="pasos-pedido">
+          <li class="pasos-pedido__origen" aria-hidden="true"><svg viewBox="14 10 176 144"><use href="#p"/></svg></li>
+          <li><button type="button" data-ir="0"><span>Bio de Instagram</span></button></li>
+          <li><button type="button" data-ir="1"><span>Tu página</span></button></li>
+          <li><button type="button" data-ir="2"><span>El pedido</span></button></li>
+          <li><button type="button" data-ir="3"><span>Llega a WhatsApp</span></button></li>
+          <li class="pasos-pedido__pulso" aria-hidden="true"></li>
+        </ol>
+      </figure>
+    </section>
+    <!-- PROYECTOS: cada proyecto es un canal que se sintoniza. -->
+    <section class="proyectos" id="proyectos" data-frecuencia="100.6" data-nombre="Proyectos" aria-labelledby="proyectos-titulo">
+      <header class="proyectos__cabeza">
+        <h2 class="titulo-seccion revelar" id="proyectos-titulo">
+          <span class="linea"><span>No me creas.</span></span>
+          <span class="linea"><span>Tócalas.</span></span>
+        </h2>
+        <p class="proyectos__bajada frase">Cinco negocios, <span class="inserto inserto--abanico" aria-hidden="true"><img src="img/p/valientte-movil-1-120.webp" alt="" width="120" height="260" loading="lazy" decoding="async"><img src="img/p/diana-movil-1-120.webp" alt="" width="120" height="260" loading="lazy" decoding="async"><img src="img/p/albe-movil-1-120.webp" alt="" width="120" height="260" loading="lazy" decoding="async"><img src="img/p/llc-movil-1-120.webp" alt="" width="120" height="260" loading="lazy" decoding="async"><img src="img/p/br-movil-1-120.webp" alt="" width="120" height="260" loading="lazy" decoding="async"></span> cinco páginas distintas. Cambia de canal y abre la que quieras.</p>
+      </header>
+
+      <div class="receptor">
+        <figure class="pantalla">
+          <picture class="pantalla__base">
+            <source media="(max-width: 899px)" srcset="img/p/valientte-movil-1-400.webp 400w, img/p/valientte-movil-1.webp 780w" sizes="calc(100vw - 40px)" width="780" height="1688">
+            <img src="img/p/valientte-pc-1.webp" srcset="img/p/valientte-pc-1-800.webp 800w, img/p/valientte-pc-1.webp 1600w" sizes="(max-width: 899px) calc(100vw - 40px), 60vw" alt="Valientte, portada" width="1600" height="1000" loading="lazy" decoding="async">
+          </picture>
+          <div class="pantalla__interferencia" aria-hidden="true"></div>
+          <figcaption class="pantalla__pie">
+            <span class="pantalla__contador">01 / 04 · Portada</span>
+            <span class="pantalla__pista"><span class="pista-puntero">Pasa el cursor para ver más pantallas</span><span class="pista-tactil">Toca para ver más pantallas</span></span>
+          </figcaption>
+        </figure>
+
+        <div class="perilla">
+          <div class="perilla__aguja" aria-hidden="true"></div>
+          <div class="perilla__canales" role="tablist" aria-label="Proyectos">
+            <button role="tab" id="tab-valientte" aria-controls="canal-valientte" aria-selected="true" data-base="valientte" data-pantallas="Portada|Vitrina|Materiales|Esmeraldas"><span class="perilla__f">100.6</span><span class="perilla__n">Valientte</span></button>
+            <button role="tab" id="tab-diana" aria-controls="canal-diana" aria-selected="false" tabindex="-1" data-base="diana" data-pantallas="Portada|Trabajos|Precios|La cita"><span class="perilla__f">100.9</span><span class="perilla__n">Diana Nails</span></button>
+            <button role="tab" id="tab-albe" aria-controls="canal-albe" aria-selected="false" tabindex="-1" data-base="albe" data-pantallas="Portada|Servicios|Etapas|Sobre mí"><span class="perilla__f">101.2</span><span class="perilla__n">Albe</span></button>
+            <button role="tab" id="tab-llc" aria-controls="canal-llc" aria-selected="false" tabindex="-1" data-base="llc" data-pantallas="Portada|Cómo funciona|Destinos|Qué transporta"><span class="perilla__f">101.5</span><span class="perilla__n">LLC DCM</span></button>
+            <button role="tab" id="tab-br" aria-controls="canal-br" aria-selected="false" tabindex="-1" data-base="br" data-pantallas="Portada|Carta|Arma tu burger"><span class="perilla__f">101.8</span><span class="perilla__n">Burger Ribs</span></button>
+          </div>
+        </div>
+
+        <div class="canales">
+          <div class="canal" id="canal-valientte" role="tabpanel" aria-labelledby="tab-valientte">
+            <p class="canal__estado canal__estado--aire"><span class="pulso" aria-hidden="true"></span>Al aire · Joyería</p>
+            <h3 class="canal__nombre">Valientte</h3>
+            <p class="canal__reto">Necesitaba mostrar sus joyas con precio y recibir pedidos claros.</p>
+            <p class="canal__chispa">Esmeraldas que se piden con el pulgar.</p>
+            <p class="canal__texto">El cliente recorre la vitrina, arma su bolsa y el pedido llega a WhatsApp listo para confirmar.</p>
+            <a class="boton boton--claro" href="https://valientte.com/" target="_blank" rel="noopener">Visitar valientte.com</a>
+          </div>
+          <div class="canal" id="canal-diana" role="tabpanel" aria-labelledby="tab-diana" hidden>
+            <p class="canal__estado"><span class="anillo" aria-hidden="true"></span>En desarrollo · Estudio de uñas</p>
+            <h3 class="canal__nombre">Diana Nails</h3>
+            <p class="canal__reto">Necesitaba que sus clientes reservaran sin ir y venir de mensajes.</p>
+            <p class="canal__chispa">Una portada que se pinta con el dedo.</p>
+            <p class="canal__texto">Eliges el servicio, la carta arma la reserva y la cita llega escrita a WhatsApp. Los bonos de regalo también.</p>
+            <a class="boton boton--claro" href="https://diana-nails.jgrajalesp0203.workers.dev/" target="_blank" rel="noopener">Ver el avance</a>
+          </div>
+          <div class="canal" id="canal-albe" role="tabpanel" aria-labelledby="tab-albe" hidden>
+            <p class="canal__estado"><span class="anillo" aria-hidden="true"></span>En desarrollo · Marca personal</p>
+            <h3 class="canal__nombre">Albe</h3>
+            <p class="canal__reto">Necesitaba explicar su trabajo a clientes que hablan español o inglés.</p>
+            <p class="canal__chispa">Su marca, en dos idiomas.</p>
+            <p class="canal__texto">Cada término de branding se explica al tocarlo, en español y en inglés.</p>
+            <a class="boton boton--claro" href="https://grajalessd.github.io/albe/" target="_blank" rel="noopener">Ver el avance</a>
+          </div>
+          <div class="canal" id="canal-llc" role="tabpanel" aria-labelledby="tab-llc" hidden>
+            <p class="canal__estado"><span class="anillo" aria-hidden="true"></span>En desarrollo · Transporte de carga, Houston</p>
+            <h3 class="canal__nombre">LLC DCM</h3>
+            <p class="canal__reto">Necesitaba que el cliente cotizara su envío desde el celular.</p>
+            <p class="canal__chispa">De Houston a donde diga el mapa.</p>
+            <p class="canal__texto">El cliente escribe el destino, ve la ruta y pide su cotización por WhatsApp.</p>
+            <a class="boton boton--claro" href="https://llc-dcm.jgrajalesp0203.workers.dev/" target="_blank" rel="noopener">Ver el avance</a>
+          </div>
+          <div class="canal" id="canal-br" role="tabpanel" aria-labelledby="tab-br" hidden>
+            <p class="canal__estado"><span class="anillo anillo--muestra" aria-hidden="true"></span>Proyecto de muestra · Restaurante</p>
+            <h3 class="canal__nombre">Burger Ribs</h3>
+            <p class="canal__reto">Hecho de muestra, para que veas cómo pedirían tus clientes.</p>
+            <p class="canal__chispa">Hambre a tres toques.</p>
+            <p class="canal__texto">Recorres la carta, armas tu hamburguesa y el pedido sale por WhatsApp.</p>
+            <a class="boton boton--claro" href="https://burgerribs.jgrajalesp0203.workers.dev/" target="_blank" rel="noopener">Pruébala como cliente</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cartel: el nombre del canal a todo el ancho; cambia letra por letra. -->
+      <p class="cartel" aria-hidden="true"></p>
+
+      <a class="proximo" href="#escribeme">
+        <span class="proximo__texto">El próximo canal puede ser el tuyo.</span>
+        <span class="proximo__accion">Cuéntame tu idea<span class="proximo__trazos" aria-hidden="true"><i></i><i></i><i></i></span></span>
+      </a>
+    </section>
+    <!-- INSTAGRAM + PÁGINA: la conversación se sintoniza frase por frase. -->
+    <section class="cierra" id="instagram" data-frecuencia="102.2" data-nombre="Instagram" aria-labelledby="cierra-titulo">
+      <header class="cierra__cabeza">
+        <h2 class="titulo-seccion revelar" id="cierra-titulo">
+          <span class="linea"><span>Instagram te trae</span></span>
+          <span class="linea"><span>la gente.</span></span>
+          <span class="linea"><span>La página cierra</span></span>
+          <span class="linea"><span>el pedido.</span></span>
+        </h2>
+        <p class="cierra__bajada frase">Que nadie se quede esperando el <span class="tachado">«precio por interno»</span>.</p>
+      </header>
+
+      <!-- Demostración: mientras bajas, pasa lo que la página promete (datos reales de Valientte). -->
+      <div class="demo">
+        <div class="demo__escena">
+          <ol class="conversa">
+            <li class="conversa__momento"><span class="conversa__n" aria-hidden="true">01</span><p class="conversa__frase">Tu cliente ve precios y fotos sin tener que preguntar.</p></li>
+            <li class="conversa__momento"><span class="conversa__n" aria-hidden="true">02</span><p class="conversa__frase">Arma su pedido o su cita, y te llega escrito a WhatsApp.</p></li>
+            <li class="conversa__momento"><span class="conversa__n" aria-hidden="true">03</span><p class="conversa__frase">Tienes un enlace serio para la bio, tus tarjetas y Google Maps.</p></li>
+          </ol>
+
+          <div class="escenario" aria-hidden="true">
+            <!-- 1 · La vitrina real, con el toque en "+". -->
+            <div class="cuadro cuadro--vitrina">
+              <img src="img/p/valientte-movil-2.webp" srcset="img/p/valientte-movil-2-400.webp 400w, img/p/valientte-movil-2.webp 780w" sizes="(max-width: 899px) 70vw, 30vw" alt="" width="780" height="1688" loading="lazy" decoding="async">
+              <span class="toque"></span>
+              <span class="aviso">Añadido a tu bolsa</span>
+              <span class="cuadro__dato">Anillo Doble halo de esmeralda · $250.000</span>
+            </div>
+            <!-- 2 · El pedido llega escrito. -->
+            <div class="cuadro cuadro--chat">
+              <div class="chat__cabeza"><span class="chat__avatar">V</span><span><b>Valientte Joyería</b><i>escribiendo…</i></span></div>
+              <div class="chat__cuerpo">
+                <div class="chat__tarjeta">
+                  <span class="chat__foto"></span>
+                  <span class="chat__info"><b>Anillo Doble halo de esmeralda</b><i>valientte.com · $250.000</i></span>
+                </div>
+                <p class="chat__globo" data-texto="Hola Valientte, quiero hacer este pedido:&#10;&#10;• Anillo Doble halo de esmeralda · Plata 925 · $250.000&#10;&#10;¿Me confirman disponibilidad, entrega y pago?"></p>
+              </div>
+              <div class="chat__pie"><span>Escrito por la página</span><span class="chat__enviar">Enviar</span></div>
+            </div>
+            <!-- 3 · Un enlace serio en todas partes. -->
+            <div class="cuadro cuadro--enlace">
+              <span class="enlace-gigante">valientte<span>.com</span></span>
+              <img class="enlace__web" src="img/p/valientte-pc-1-800.webp" srcset="img/p/valientte-pc-1-800.webp 800w, img/p/valientte-pc-1.webp 1600w" sizes="(max-width: 899px) 80vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+              <ul class="lugares">
+                <li><b>Bio de Instagram</b><span>@joyeria.valientte</span></li>
+                <li><b>Tarjetas</b><span>impreso en cada una</span></li>
+                <li><b>Google Maps</b><span>en tu ficha</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- UNA SEMANA: cuatro etapas que se recorren con el scroll, cada una con su pantalla real. -->
+    <section class="semana" id="semana" data-frecuencia="103.8" data-nombre="Una semana" aria-labelledby="semana-titulo">
+      <header class="semana__cabeza">
+        <h2 class="titulo-seccion revelar" id="semana-titulo">
+          <span class="linea"><span>Lo ves antes</span></span>
+          <span class="linea"><span>de que exista.</span></span>
+        </h2>
+      </header>
+
+      <div class="semana__recorrido">
+        <div class="semana__escena">
+          <div class="semana__texto">
+          <div class="semana__lema">
+            <p class="semana__una">Una semana, como máximo.</p>
+            <p class="semana__bajada frase frase--tiempo">De la primera conversación a tu página al aire. <span class="resalta">Casi siempre, antes.</span></p>
+          </div>
+
+          <div class="dias" aria-hidden="true">
+            <div class="dias__fila">
+              <span class="dia"><b>Hablamos</b></span>
+              <span class="dia"><b>Boceto</b></span>
+              <span class="dia"><b>Ajustes</b></span>
+              <span class="dia"><b><span class="pulso"></span>Al aire</b></span>
+            </div>
+            <div class="dias__linea"><span class="dias__lleno"></span></div>
+          </div>
+
+          <ol class="pasos">
+            <li class="paso">
+              <h3 class="paso__titulo">Me escribes.</h3>
+              <p class="paso__texto">Me cuentas qué vendes y cómo te compran hoy. Por WhatsApp o en una llamada.</p>
+            </li>
+            <li class="paso">
+              <h3 class="paso__titulo">Te llega un boceto a tu celular.</h3>
+              <p class="paso__texto">Lo abres como lo abriría tu cliente. Todavía no has pagado nada.</p>
+            </li>
+            <li class="paso">
+              <h3 class="paso__titulo">Lo ajustamos juntos.</h3>
+              <p class="paso__texto">Me dices qué cambiar por WhatsApp. No tienes que saber nada técnico.</p>
+            </li>
+            <li class="paso">
+              <h3 class="paso__titulo">Sale al aire.</h3>
+              <p class="paso__texto">La publico y te la entrego funcionando. El dominio (tu dirección .com) corre por tu cuenta.</p>
+            </li>
+          </ol>
+          </div>
+
+          <!-- Cada etapa con su pantalla real. -->
+          <div class="semana__vista" aria-hidden="true">
+            <div class="cuadro cuadro--chat vista--hablamos">
+              <div class="chat__cabeza"><span class="chat__avatar">J</span><span><b>Jerónimo · PULSOLAB</b><i>en línea</i></span></div>
+              <div class="chat__cuerpo">
+                <p class="chat__globo">Hola Jerónimo, vi la web de PULSOLAB. Tengo un negocio y me interesa: una página web y que me pidan o reserven desde la página.</p>
+              </div>
+              <div class="chat__pie"><span>Te contesta quien la hace</span></div>
+            </div>
+            <div class="cuadro vista--boceto">
+              <img src="img/p/diana-movil-1.webp" srcset="img/p/diana-movil-1-400.webp 400w, img/p/diana-movil-1.webp 780w" sizes="(max-width: 899px) 40vw, 22vw" alt="" width="780" height="1688" loading="lazy" decoding="async">
+              <span class="vista__marca">Primer boceto de diseño</span>
+            </div>
+            <div class="cuadro vista--ajustes">
+              <img src="img/p/diana-pc-2-800.webp" srcset="img/p/diana-pc-2-800.webp 800w, img/p/diana-pc-2.webp 1600w" sizes="(max-width: 899px) 90vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+              <span class="seleccion seleccion--a"></span>
+              <span class="seleccion seleccion--b"></span>
+            </div>
+            <div class="cuadro vista--aire">
+              <div class="vista__barra"><span class="pulso"></span><b>valientte.com</b><span>Al aire</span></div>
+              <img src="img/p/valientte-pc-1-800.webp" srcset="img/p/valientte-pc-1-800.webp 800w, img/p/valientte-pc-1.webp 1600w" sizes="(max-width: 899px) 90vw, 40vw" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- QUIÉN LO HACE: la persona se sintoniza. -->
+    <section class="quien" id="quien" data-frecuencia="105.4" data-nombre="Quién" aria-labelledby="quien-titulo">
+      <h2 class="titulo-seccion quien__titulo revelar" id="quien-titulo">
+        <span class="linea"><span>La persona</span></span>
+        <span class="linea"><span>que te contesta</span></span>
+        <span class="linea"><span>es la misma que</span></span>
+        <span class="linea"><span>hace tu página.</span></span>
+      </h2>
+
+      <figure class="retrato">
+        <div class="retrato__marco">
+          <img src="img/p/jeronimo-800.webp" srcset="img/p/jeronimo-480.webp 480w, img/p/jeronimo-800.webp 800w" sizes="(max-width: 899px) calc(100vw - 40px), 38vw" alt="Jerónimo Grajales sentado en su moto, sonriendo" width="800" height="1100" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="retrato__pie"><span class="pulso" aria-hidden="true"></span>Al aire · Jerónimo Grajales, fundador de PULSOLAB</figcaption>
+      </figure>
+
+      <div class="quien__texto">
+        <p><strong>Soy Jerónimo Grajales.</strong> Vengo de crear contenido para TikTok: sé qué hace que alguien deje de deslizar y se quede mirando.</p>
+        <p><strong>Estudio Administración de Empresas</strong> en la Universidad de Manizales, así que antes de pensar en colores pienso en cómo vendes.</p>
+        <p><strong>PULSOLAB nace de algo que veía todos los días:</strong> negocios buenos que pierden ventas mientras el cliente espera una respuesta por interno.</p>
+        <p><strong>Uso inteligencia artificial para trabajar rápido.</strong> Los detalles los reviso yo, uno por uno.</p>
+        <a class="enlace" href="https://www.instagram.com/grajalessd/" target="_blank" rel="noopener">Sígueme en Instagram · @grajalessd</a>
+      </div>
+    </section>
+    <!-- ESCRÍBEME: el formulario arma el mensaje de WhatsApp en vivo. -->
+    <section class="escribeme" id="escribeme" data-frecuencia="107.0" data-nombre="Escríbeme" aria-labelledby="escribeme-titulo">
+      <div class="cinta" aria-hidden="true"><div class="cinta__pista"><div class="cinta__grupo"><span>Páginas web</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Logo y marca</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Pedidos y reservas por WhatsApp</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Asesoría</span><svg viewBox="14 10 176 144"><use href="#p"/></svg></div><div class="cinta__grupo"><span>Páginas web</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Logo y marca</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Pedidos y reservas por WhatsApp</span><svg viewBox="14 10 176 144"><use href="#p"/></svg><span>Asesoría</span><svg viewBox="14 10 176 144"><use href="#p"/></svg></div></div></div>
+      <header class="escribeme__cabeza">
+        <h2 class="titulo-seccion revelar" id="escribeme-titulo">
+          <span class="linea"><span>Cuéntame</span></span>
+          <span class="linea"><span>qué vendes.</span></span>
+        </h2>
+        <p class="escribeme__bajada frase">Marca lo que <span class="junto">necesitas <span class="inserto inserto--marcas" aria-hidden="true"><i></i><i></i><i></i></span></span> y tu mensaje queda escrito. Solo lo envías.</p>
+      </header>
+
+      <form class="armador" action="https://wa.me/grajalessd" method="get" target="_blank">
+        <fieldset class="opciones">
+          <legend class="armador__rotulo">¿Qué necesitas?</legend>
+          <label class="opcion"><input type="checkbox" id="opcion-1" value="una página web"><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Una página web</span></label>
+          <label class="opcion"><input type="checkbox" id="opcion-2" value="logo y marca"><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Logo y marca</span></label>
+          <label class="opcion"><input type="checkbox" id="opcion-3" value="que me pidan o reserven desde la página"><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Que me pidan o reserven desde la página</span></label>
+          <label class="opcion"><input type="checkbox" id="opcion-4" value="asesoria" data-asesoria><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Aún no sé, quiero que me asesores</span></label>
+        </fieldset>
+
+        <div class="armador__lado">
+          <label class="campo">
+            <span class="armador__rotulo">¿Cómo se llama tu negocio? <span class="campo__opcional">(opcional)</span></span>
+            <input class="campo__entrada" id="negocio" type="text" autocomplete="organization" maxlength="60">
+          </label>
+
+          <div class="mensaje">
+            <p class="armador__rotulo">Tu mensaje</p>
+            <p class="mensaje__texto">Hola Jerónimo, vi la web de PULSOLAB y quiero contarte de mi negocio.</p>
+          </div>
+
+          <input type="hidden" name="text" value="Hola Jerónimo, vi la web de PULSOLAB y quiero contarte de mi negocio.">
+          <button class="boton boton--claro armador__enviar" type="submit"><span class="pulso" aria-hidden="true"></span>Enviar por WhatsApp</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- PIE: la señal cierra. La P se dibuja, un pulso la recorre y queda el eslogan. -->
+  <footer class="pie">
+    <div class="pie__escena">
+      <svg class="pie__p" viewBox="14 10 176 144" aria-hidden="true">
+        <g mask="url(#p-corte)" fill="none" stroke-width="12">
+          <path class="pie__trazo" pathLength="1" d="M60 20H140A40 40 0 0 1 140 100H110L65 160"/>
+          <path class="pie__trazo" pathLength="1" d="M100 40H140A20 20 0 0 1 140 80H100L40 160"/>
+          <path class="pie__trazo" pathLength="1" d="M15 40H105L15 160"/>
+          <path class="pie__pulso" pathLength="1" d="M60 20H140A40 40 0 0 1 140 100H110L65 160"/>
+        </g>
+      </svg>
+      <p class="pie__eslogan">
+        <span class="linea"><span>Tu negocio,</span></span>
+        <span class="linea"><span>en otra frecuencia.</span></span>
+      </p>
+    </div>
+
+    <div class="pie__base">
+      <p class="pie__ciudades">Trabajo con negocios de cualquier ciudad, por WhatsApp y videollamada.</p>
+      <nav class="pie__enlaces" aria-label="Contacto">
+        <a class="enlace" href="https://wa.me/grajalessd?text=Hola%20Jer%C3%B3nimo%2C%20vi%20la%20web%20de%20PULSOLAB%20y%20quiero%20contarte%20de%20mi%20negocio." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="enlace" href="https://www.instagram.com/grajalessd/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <p class="pie__firma">© 2026 PULSOLAB · Manizales, Colombia</p>
+    </div>
+  </footer>
+
+
+  <script src="js/portada.js" defer></script>
+  <script src="js/canales.js" defer></script>
+  <script src="js/cartel.js" defer></script>
+  <script src="js/conversa.js" defer></script>
+  <script src="js/semana.js" defer></script>
+  <script src="js/quien.js" defer></script>
+  <script src="js/escribeme.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/vivo.js" defer></script>
+  <script src="js/frases.js" defer></script>
+</body>
+</html>
