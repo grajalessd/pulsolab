@@ -82,6 +82,7 @@
     <span class="al-aire" aria-hidden="true"><i></i><span class="al-aire__texto">Al aire</span></span>
     <nav class="nav__enlaces" aria-label="Secciones">
       <a href="#proyectos">Proyectos</a>
+      <a href="#planes">Planes</a>
       <a href="#semana">Cómo trabajo</a>
       <a href="#quien">Quién</a>
     </nav>
@@ -95,6 +96,8 @@
   <div class="menu" id="menu" hidden>
     <nav aria-label="Menú">
       <a href="#proyectos">Proyectos</a>
+      <a href="#sintoniza">Arma la tuya</a>
+      <a href="#planes">Planes</a>
       <a href="#semana">Cómo trabajo</a>
       <a href="#quien">Quién</a>
       <a href="#escribeme">Escríbeme</a>
@@ -234,10 +237,86 @@
         <a href="#canal-br"><b>101.8</b><span>Burger Ribs</span></a>
       </nav>
 
-      <a class="proximo" href="#escribeme" data-cursor="Contar">
+      <a class="proximo" href="#sintoniza" data-cursor="Armar">
         <span class="proximo__texto">El próximo canal puede ser el tuyo.</span>
-        <span class="proximo__accion">Cuéntame tu idea<span class="proximo__trazos" aria-hidden="true"><i></i><i></i><i></i></span></span>
+        <span class="proximo__accion">Míralo ahora<span class="proximo__trazos" aria-hidden="true"><i></i><i></i><i></i></span></span>
       </a>
+    </section>
+
+    <!-- SINTONIZA EL TUYO: el visitante arma un adelanto de su propia página.
+         Todo pasa en el navegador con plantillas; no se envía ni se guarda nada. -->
+    <section class="tuyo" id="sintoniza" aria-labelledby="sintoniza-titulo">
+      <header class="tuyo__cabeza">
+        <h2 class="titulo-seccion revelar" id="sintoniza-titulo">
+          <span class="linea"><span>Sintoniza</span></span>
+          <span class="linea linea--corrida"><span>el tuyo.</span></span>
+        </h2>
+        <p class="tuyo__bajada aparece">Escribe el nombre de tu negocio y elige qué vendes. Tu página aparece aquí, en diez segundos.</p>
+      </header>
+
+      <div class="tuyo__cuerpo">
+        <form class="mando" action="#sintoniza" autocomplete="off">
+          <label class="campo">
+            <span class="armador__rotulo">¿Cómo se llama tu negocio?</span>
+            <input class="campo__entrada" id="s-nombre" type="text" maxlength="26" placeholder="Casa Aurora" autocomplete="organization">
+          </label>
+
+          <fieldset class="mando__grupo">
+            <legend class="armador__rotulo">¿Qué vendes?</legend>
+            <div class="fichas">
+              <label class="ficha"><input type="radio" name="s-tipo" value="comida" checked><span>Comida</span></label>
+              <label class="ficha"><input type="radio" name="s-tipo" value="ropa"><span>Ropa</span></label>
+              <label class="ficha"><input type="radio" name="s-tipo" value="joyas"><span>Joyas</span></label>
+              <label class="ficha"><input type="radio" name="s-tipo" value="belleza"><span>Belleza</span></label>
+              <label class="ficha"><input type="radio" name="s-tipo" value="servicios"><span>Servicios</span></label>
+              <label class="ficha"><input type="radio" name="s-tipo" value="tienda"><span>Otra cosa</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="mando__grupo">
+            <legend class="armador__rotulo">Tu color</legend>
+            <div class="tonos">
+              <label class="tono" style="--a:#141210;--b:#E8B04B"><input type="radio" name="s-tono" value="oro" checked><span class="visualmente-oculto">Carbón y oro</span></label>
+              <label class="tono" style="--a:#F6E3E1;--b:#C2456B"><input type="radio" name="s-tono" value="rosa"><span class="visualmente-oculto">Rosa empolvado</span></label>
+              <label class="tono" style="--a:#E9EFE6;--b:#3F7D4E"><input type="radio" name="s-tono" value="hoja"><span class="visualmente-oculto">Verde hoja</span></label>
+              <label class="tono" style="--a:#E8EDF5;--b:#2F5BEA"><input type="radio" name="s-tono" value="tinta"><span class="visualmente-oculto">Azul tinta</span></label>
+              <label class="tono" style="--a:#1A0E0C;--b:#FF5A3C"><input type="radio" name="s-tono" value="brasa"><span class="visualmente-oculto">Brasa</span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="tuyo__vista">
+          <p class="tuyo__canal" aria-hidden="true"><span class="pulso"></span><span>Tu canal</span><b>98.3</b></p>
+          <div class="pantalla" data-tono="oro">
+            <div class="pantalla__barra">
+              <span class="pantalla__logo" aria-hidden="true">CA</span>
+              <b class="pantalla__nombre">Casa Aurora</b>
+              <span class="pantalla__bolsa">Mi lista <b>0</b></span>
+            </div>
+            <div class="pantalla__portada">
+              <p class="pantalla__titulo">Pide en tres toques.</p>
+              <p class="pantalla__bajada">Mira la carta, arma tu pedido y te llega a WhatsApp.</p>
+            </div>
+            <ul class="pantalla__productos">
+              <li><span class="pantalla__img" aria-hidden="true">H</span><span class="pantalla__info"><b>Hamburguesa de la casa</b><i>Tu precio aquí</i></span><button class="pantalla__anadir" type="button">+ Añadir</button></li>
+              <li><span class="pantalla__img" aria-hidden="true">C</span><span class="pantalla__info"><b>Combo para dos</b><i>Tu precio aquí</i></span><button class="pantalla__anadir" type="button">+ Añadir</button></li>
+              <li><span class="pantalla__img" aria-hidden="true">P</span><span class="pantalla__info"><b>Postre del día</b><i>Tu precio aquí</i></span><button class="pantalla__anadir" type="button">+ Añadir</button></li>
+            </ul>
+            <button class="pantalla__pedir" type="button" disabled>Pedir por WhatsApp</button>
+            <div class="pantalla__chat" hidden>
+              <p class="pantalla__para">Para <b>Casa Aurora</b></p>
+              <p class="pantalla__globo" aria-live="polite"></p>
+              <button class="pantalla__volver" type="button">Volver a la página</button>
+            </div>
+          </div>
+          <p class="tuyo__nota">Un adelanto hecho con plantillas. La tuya se diseña desde cero, con tus fotos y tus precios.</p>
+        </div>
+      </div>
+
+      <div class="tuyo__cierre">
+        <p class="tuyo__pregunta aparece">¿La hacemos de verdad?</p>
+        <a class="boton boton--claro" id="s-whatsapp" data-cursor="Escribir" href="https://wa.me/grajalessd?text=Hola%20Jer%C3%B3nimo%2C%20arm%C3%A9%20un%20adelanto%20de%20mi%20p%C3%A1gina%20en%20la%20web%20de%20PULSOLAB%20y%20quiero%20la%20de%20verdad." target="_blank" rel="noopener"><span class="pulso" aria-hidden="true"></span>Quiero la mía</a>
+      </div>
     </section>
 
     <!-- INSTAGRAM + PÁGINA: foto de fondo, los tres beneficios con la escena fija y un pedido para probar. -->
@@ -351,6 +430,120 @@
         </div>
       </div>
     </section>
+
+    <!-- PLANES: tres potencias de señal. Una sola demostración que cambia con el nivel. -->
+    <section class="potencia" id="planes" aria-labelledby="potencia-titulo">
+      <header class="potencia__cabeza">
+        <h2 class="titulo-seccion revelar" id="potencia-titulo">
+          <span class="linea"><span>Sube la</span></span>
+          <span class="linea linea--corrida"><span>potencia.</span></span>
+        </h2>
+        <p class="potencia__bajada aparece">Empieza con lo que tu negocio necesita hoy. Cuando crezca, tu página crece con él.</p>
+      </header>
+
+      <div class="potencia__mando" role="tablist" aria-label="Planes">
+        <button class="pestana" role="tab" id="tab-1" aria-controls="nivel-1" aria-selected="true" type="button">
+          <span class="barras" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+          <b>Al aire</b><span>Pedidos por WhatsApp</span>
+        </button>
+        <button class="pestana" role="tab" id="tab-2" aria-controls="nivel-2" aria-selected="false" tabindex="-1" type="button">
+          <span class="barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+          <b>Tú al mando</b><span>Catálogo que editas tú</span>
+        </button>
+        <button class="pestana" role="tab" id="tab-3" aria-controls="nivel-3" aria-selected="false" tabindex="-1" type="button">
+          <span class="barras" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <b>Tienda completa</b><span>Pagos en línea</span>
+        </button>
+      </div>
+
+      <div class="potencia__cuerpo">
+        <div class="niveles">
+          <div class="nivel" id="nivel-1" role="tabpanel" aria-labelledby="tab-1">
+            <p class="nivel__frase">Tu cliente ve el precio y te pide sin preguntar.</p>
+            <ul class="nivel__incluye">
+              <li>Catálogo con fotos y precios a la vista.</li>
+              <li>El pedido, la reserva o la cotización te llegan escritos a WhatsApp.</li>
+              <li>Un enlace serio para la bio, tus tarjetas y Google Maps.</li>
+            </ul>
+            <p class="nivel__precio"><span>Desde</span> <b>[PRECIO]</b></p>
+            <a class="boton boton--claro" data-cursor="Escribir" href="https://wa.me/grajalessd?text=Hola%20Jer%C3%B3nimo%2C%20me%20interesa%20el%20plan%20Al%20aire%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este plan</a>
+          </div>
+          <div class="nivel" id="nivel-2" role="tabpanel" aria-labelledby="tab-2">
+            <p class="nivel__frase">Cambias precios y productos desde tu celular, sin escribirme.</p>
+            <ul class="nivel__incluye">
+              <li>Un panel privado, con tu propia clave.</li>
+              <li>Agotados, ofertas y productos nuevos al instante.</li>
+              <li>Todo lo del plan Al aire.</li>
+            </ul>
+            <p class="nivel__precio"><span>Desde</span> <b>[PRECIO]</b></p>
+            <a class="boton boton--claro" data-cursor="Escribir" href="https://wa.me/grajalessd?text=Hola%20Jer%C3%B3nimo%2C%20me%20interesa%20el%20plan%20T%C3%BA%20al%20mando%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este plan</a>
+          </div>
+          <div class="nivel" id="nivel-3" role="tabpanel" aria-labelledby="tab-3">
+            <p class="nivel__frase">Te pagan en la página y el dinero llega a tu cuenta.</p>
+            <ul class="nivel__incluye">
+              <li>Pago con PSE, Nequi o tarjeta, a través de una pasarela colombiana.</li>
+              <li>Tus clientes tienen cuenta y ven sus pedidos.</li>
+              <li>Cada venta te llega avisada a tu correo.</li>
+              <li>Todo lo del plan Tú al mando.</li>
+            </ul>
+            <p class="nivel__precio"><span>Desde</span> <b>[PRECIO]</b></p>
+            <a class="boton boton--claro" data-cursor="Escribir" href="https://wa.me/grajalessd?text=Hola%20Jer%C3%B3nimo%2C%20me%20interesa%20el%20plan%20Tienda%20completa%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este plan</a>
+          </div>
+        </div>
+
+        <div class="demo">
+          <p class="demo__rotulo"><span class="pulso" aria-hidden="true"></span>Pruébalo: <span class="demo__nombre">así pide tu cliente</span></p>
+
+          <div class="demo__vista" data-nivel="1">
+            <div class="demo__producto">
+              <span class="demo__foto" aria-hidden="true"></span>
+              <span class="demo__info"><b>Anillo Doble halo de esmeralda</b><span class="demo__precio">$250.000</span></span>
+            </div>
+            <button class="demo__accion demo__pedir" type="button">+ Añadir y pedir</button>
+            <p class="demo__resultado" aria-live="polite"></p>
+          </div>
+
+          <div class="demo__vista" data-nivel="2">
+            <p class="demo__sub">Tu panel</p>
+            <label class="demo__campo"><span>Precio</span><input id="demo-precio" type="text" inputmode="numeric" maxlength="9" value="250.000"></label>
+            <button class="demo__interruptor" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i>Agotado</button>
+            <p class="demo__sub">Así lo ve tu cliente, al instante</p>
+            <div class="demo__producto demo__producto--vivo">
+              <span class="demo__foto" aria-hidden="true"></span>
+              <span class="demo__info"><b>Anillo Doble halo de esmeralda</b><span class="demo__precio" aria-live="polite">$250.000</span></span>
+            </div>
+          </div>
+
+          <div class="demo__vista" data-nivel="3">
+            <div class="demo__producto">
+              <span class="demo__foto" aria-hidden="true"></span>
+              <span class="demo__info"><b>Anillo Doble halo de esmeralda</b><span class="demo__precio">Total $250.000</span></span>
+            </div>
+            <fieldset class="demo__pagos">
+              <legend class="demo__sub">¿Cómo quieres pagar?</legend>
+              <label><input type="radio" name="demo-pago" value="PSE" checked><span>PSE</span></label>
+              <label><input type="radio" name="demo-pago" value="Nequi"><span>Nequi</span></label>
+              <label><input type="radio" name="demo-pago" value="tarjeta"><span>Tarjeta</span></label>
+            </fieldset>
+            <button class="demo__accion demo__pagar" type="button">Pagar $250.000</button>
+            <p class="demo__resultado" aria-live="polite"></p>
+          </div>
+
+          <p class="demo__nota">Demostración con una joya real de Valientte. Aquí no se cobra ni se guarda nada.</p>
+        </div>
+      </div>
+
+      <div class="cuida">
+        <h3 class="cuida__titulo aparece">Lo que no se ve, también se cuida.</h3>
+        <ul class="cuida__lista">
+          <li class="aparece"><b>Conexión segura.</b><span>Todas mis páginas llevan el candado HTTPS.</span></li>
+          <li class="aparece"><b>Tarjetas fuera de mi alcance.</b><span>Los pagos los procesa la pasarela. Yo nunca veo ni guardo datos de tarjetas.</span></li>
+          <li class="aparece"><b>Probada antes de salir.</b><span>La reviso en celular y computador, sección por sección.</span></li>
+          <li class="aparece"><b>Tus datos, con reglas claras.</b><span>Se tratan según la ley colombiana. <a href="politica-de-datos.html">Política de datos</a></span></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- UNA SEMANA: tipografía y una línea que avanza con el scroll. -->
     <section class="semana" id="semana" aria-labelledby="semana-titulo">
       <!-- Fondo: Compagnons en Unsplash (licencia Unsplash, uso libre sin atribución obligatoria).
@@ -437,6 +630,7 @@
           <label class="opcion"><input type="checkbox" id="opcion-1" value="una página web"><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Una página web</span></label>
           <label class="opcion"><input type="checkbox" id="opcion-2" value="logo y marca"><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Logo y marca</span></label>
           <label class="opcion"><input type="checkbox" id="opcion-3" value="que me pidan o reserven desde la página"><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Que me pidan o reserven desde la página</span></label>
+          <label class="opcion"><input type="checkbox" id="opcion-5" value="que me paguen en la página"><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Que me paguen en la página</span></label>
           <label class="opcion"><input type="checkbox" id="opcion-4" value="asesoria" data-asesoria><span class="opcion__marca" aria-hidden="true"><i></i><i></i><i></i></span><span class="opcion__texto">Aún no sé, quiero que me asesores</span></label>
         </fieldset>
 
@@ -453,6 +647,7 @@
 
           <input type="hidden" name="text" value="Hola Jerónimo, vi la web de PULSOLAB y quiero contarte de mi negocio.">
           <button class="boton boton--claro armador__enviar" type="submit" data-cursor="Enviar"><span class="pulso" aria-hidden="true"></span>Enviar por WhatsApp</button>
+          <p class="armador__nota">Tu mensaje sale de tu WhatsApp; esta página no guarda nada. <a href="politica-de-datos.html">Política de datos</a></p>
         </div>
       </form>
     </section>
@@ -481,6 +676,7 @@
       <nav class="pie__enlaces" aria-label="Contacto">
         <a class="enlace" href="https://wa.me/grajalessd?text=Hola%20Jer%C3%B3nimo%2C%20vi%20la%20web%20de%20PULSOLAB%20y%20quiero%20contarte%20de%20mi%20negocio." target="_blank" rel="noopener">WhatsApp</a>
         <a class="enlace" href="https://www.instagram.com/grajalessd/" target="_blank" rel="noopener">Instagram</a>
+        <a class="enlace" href="politica-de-datos.html">Política de datos</a>
       </nav>
       <p class="pie__firma">© 2026 PULSOLAB · Manizales, Colombia</p>
     </div>
@@ -491,5 +687,6 @@
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/sitio.js" defer></script>
   <script src="js/escribeme.js" defer></script>
+  <script src="js/demos.js" defer></script>
 </body>
 </html>
